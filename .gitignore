@@ -1,0 +1,7 @@
+.env
+.env.*
+node_modules/
+credenciales*
+*credentials*
+ejecuciones-crudas/
+.DS_Store

@@ -1,0 +1,64 @@
+{
+  "fuente": "Capturas reales de n8n y Postman",
+  "ingesta": {
+    "filas": 9,
+    "items_salida_indexador": 7,
+    "id_no_visible": true
+  },
+  "casos": [
+    {
+      "id": "DBF-57",
+      "caso": "Atención humana autorizada",
+      "http": 200,
+      "latencia_ms": 2710,
+      "accion": "registrar_revision",
+      "estado": "revision_registrada",
+      "origen": "regla_atencion_humana"
+    },
+    {
+      "id": "DBF-58",
+      "caso": "Consulta documental",
+      "http": 200,
+      "latencia_ms": 111720,
+      "accion": "responder_guia",
+      "estado": "responder_guia",
+      "origen": "agente"
+    },
+    {
+      "id": "DBF-59",
+      "caso": "Atención humana sin autorización",
+      "http": 200,
+      "latencia_ms": 361,
+      "accion": "pedir_aclaracion",
+      "estado": "requiere_autorizacion_revision",
+      "origen": "regla_atencion_humana"
+    },
+    {
+      "id": "DBF-60",
+      "caso": "Consulta vacía",
+      "http": 422,
+      "latencia_ms": 210,
+      "accion": "rechazar_entrada",
+      "estado": "entrada_invalida",
+      "origen": "validacion_entrada"
+    },
+    {
+      "id": "DBF-61",
+      "caso": "Teléfono ausente de la guía",
+      "http": 200,
+      "latencia_ms": 15170,
+      "accion": "informacion_ausente",
+      "estado": "informacion_ausente",
+      "origen": "agente"
+    },
+    {
+      "id": "DBF-92",
+      "caso": "Consulta RAG por Production URL",
+      "http": 200,
+      "latencia_ms": 11460,
+      "accion": "responder_guia",
+      "estado": "responder_guia",
+      "origen": "agente"
+    }
+  ]
+}

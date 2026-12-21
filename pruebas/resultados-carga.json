@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-21",
+  "herramienta": "Postman Desktop, Performance, Run locally",
+  "equipo": "Mismo equipo Windows para cliente de carga, n8n y Ollama. Versiones exactas de runtime no registradas en las capturas.",
+  "fuente": "Capturas de resumen aportadas por la alumna; transcripción manual. No hay resultados exportados automáticamente de los ensayos de Postman.",
+  "criterios_previos": {
+    "p95_ms_max": 60000,
+    "latencia_individual_ms_max": 90000,
+    "memoria_total_pct_menor_que": 80,
+    "tasa_error_pct_max": 2
+  },
+  "ensayos": [
+    {
+      "concurrencia_configurada": 1,
+      "duracion_configurada_segundos": 120,
+      "solicitudes_enviadas": 30,
+      "promedio_ms": 4011,
+      "p90_ms": 5537,
+      "p95_ms": 8628,
+      "p99_ms": 13573,
+      "errores_reportados_pct": 3.33,
+      "fallos_assertions_reportados_pct": 0,
+      "solicitudes_por_segundo_reportadas": 0.25,
+      "cpu_pico_pct": 58.9,
+      "memoria_pico_pct": 79.2,
+      "error_cantidad": 1,
+      "error_codigo": "ERR_NO_RESPONSE_BEFORE_RUN_END",
+      "limite": "Una solicitud sin respuesta al cierre. Primer ensayo anterior a instalar las assertions; Failure 0% no acredita validación del contenido. Nombre de solicitud conservaba URL antigua; URL real de producción comprobada posteriormente en DBF-92."
+    },
+    {
+      "concurrencia_configurada": 2,
+      "duracion_configurada_segundos": 120,
+      "solicitudes_enviadas": 40,
+      "promedio_ms": 5372,
+      "p90_ms": 5454,
+      "p95_ms": 5495,
+      "p99_ms": 11747,
+      "errores_reportados_pct": 0,
+      "fallos_assertions_reportados_pct": 0,
+      "solicitudes_por_segundo_reportadas": 0.33,
+      "cpu_pico_pct": 56.1,
+      "memoria_pico_pct": 80.2,
+      "detenido_manualmente": true,
+      "motivo_detencion": "Alcanzó el umbral de memoria según la alumna. El resumen conservó un pico de 80,2%. Duración efectiva antes de detener no confirmada por una captura de reloj; dos minutos es la configuración."
+    }
+  ],
+  "niveles_no_ejecutados": [
+    5,
+    10
+  ],
+  "maximo_latencia_por_ensayo": "No visible en los resúmenes. P99 no se identifica como máximo.",
+  "conclusion": "Escenario 10x no acreditado. Se ensayaron niveles 1 y 2 y se detuvo la escalada por el criterio de memoria. No se atribuye el cuello de botella exclusivamente al servidor o al modelo.",
+  "comparacion": "Exploratoria. Cambiaron la concurrencia, el estado de recursos y la incorporación de assertions. No es una comparación causal controlada."
+}

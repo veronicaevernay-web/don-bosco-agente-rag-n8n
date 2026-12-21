@@ -1,0 +1,16 @@
+{
+  "archivo_original": "Don Bosco – Final RAG validacion directa (prueba).json",
+  "archivo_repositorio": "workflows/workflow-agente-rag.json",
+  "library_file_id_origen": "libfile_6f5620f643e481919efa9bbdf8b95806",
+  "sha256_original": "da7b787a70ab179fa10d84cf9afab361ebda54906212062ef4e9714a926cbd05",
+  "sha256_repositorio": "da7b787a70ab179fa10d84cf9afab361ebda54906212062ef4e9714a926cbd05",
+  "bytes": 39330,
+  "fecha_recepcion": "2026-12-21",
+  "nodos": 26,
+  "active_exportado": true,
+  "pinData_vacio": true,
+  "modificaciones_exportado": "Ninguna. Se renombró el archivo al guardarlo en el repositorio.",
+  "prompt": "DB-F-SP-1.1",
+  "modelo_agente": "qwen2.5:3b",
+  "vector_store_key": "don_bosco_final_v3"
+}

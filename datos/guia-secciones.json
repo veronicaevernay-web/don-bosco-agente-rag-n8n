@@ -1,0 +1,56 @@
+[
+  {
+    "documento": "GUÍA DEL PROTOTIPO DE CONTROL DE ASISTENCIAS DON BOSCO\nVersión: DB-F-GUIA-1.0\nDocumento de prueba del proyecto académico de Verónica Vernay.\nDescribe el prototipo; no constituye un reglamento institucional.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "REGISTROS DE ASISTENCIA\nEl prototipo distingue presente, ausente y carga pendiente. Una fila faltante o una asistencia vacía se considera pendiente. Una carga pendiente nunca se convierte automáticamente en ausencia. Antes de interpretar las métricas deben completarse o revisarse las cargas pendientes.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "CÁLCULO DEL PORCENTAJE\nEl porcentaje se calcula solamente cuando la carga del alumno está completa: presentes dividido por clases elegibles, multiplicado por cien. Si existen cargas pendientes, el porcentaje queda sin calcular (null). Las clases elegibles se determinan según el calendario de clases dictadas y la vigencia de la matrícula. El código del workflow realiza estos cálculos; el asistente conversacional no los realiza.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "FUENTES Y VALIDACIONES\nEl prototipo de la Preentrega 3 consulta las pestañas Matricula, Calendario y Asistencias de una planilla de prueba en Google Sheets. Cruza alumno, curso y fecha. Valida duplicados, fechas, vigencia de matrícula y clases dictadas. Si detecta datos inválidos, detiene el informe antes de guardarlo. La demostración utiliza datos ficticios.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "FUNCIÓN DE LA INTELIGENCIA ARTIFICIAL\nEn la Preentrega 3, la IA redacta un aviso breve para revisión docente a partir del estado validado de la carga. Las métricas se calculan por código y se adjuntan por separado. La IA no decide si una persona es regular, irregular, aprobada o desaprobada ni atribuye causas a sus ausencias.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "INFORMES Y REVISIÓN DOCENTE\nLos borradores se guardan en la pestaña Informes_IA con estado borrador_pendiente_revision y requieren revisión docente antes de utilizarse. Si hay cargas pendientes, el informe es provisional. Generar el borrador no modifica las asistencias originales. El prototipo de la Preentrega 3 no envía correos automáticamente. Ante una ejecución fallida se debe revisar el historial de n8n y la etapa que presentó el error antes de repetir la operación.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "FUNCIÓN DEL ASISTENTE DE LA PREENTREGA 4\nEl asistente de consultas explica el procedimiento utilizando esta guía. No lee en vivo la planilla de asistencia ni consulta registros individuales. No carga, corrige ni elimina asistencias y no genera el informe de la Preentrega 3 desde el chat. El Chat Trigger de n8n simula la conversación; esta demostración no está conectada a WhatsApp real.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "ATENCIÓN HUMANA E INFORMACIÓN NO DISPONIBLE\nLas correcciones de registros, los reclamos, las decisiones académicas y las consultas sobre alumnos individuales deben consultarse con la persona docente responsable. El asistente orienta hacia esa persona, pero no transfiere el chat ni le envía una notificación. Esta guía no define porcentajes institucionales de regularidad, fechas de inscripción, horarios, direcciones, teléfonos ni plazos de respuesta.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  },
+  {
+    "documento": "EVOLUCIÓN EN EL PROYECTO FINAL\nEl asistente del final recibe consultas por una API Webhook y utiliza esta guía de Google Sheets como fuente documental. Puede responder sobre el procedimiento, pedir una aclaración, indicar información ausente, rechazar consultas ajenas al alcance o proponer una revisión docente. Solo registra una solicitud de revisión cuando la entrada incluye autoriza_revision=true. El registro contiene un código técnico, fecha, categoría y estado pendiente; no guarda el texto de la consulta ni datos personales. La confirmación se emite después del guardado en Revisiones. El registro no notifica automáticamente a la persona docente ni establece un plazo de respuesta.",
+    "fuente": "Guia del prototipo Don Bosco",
+    "version": "DB-F-GUIA-1.0",
+    "activo": true
+  }
+]

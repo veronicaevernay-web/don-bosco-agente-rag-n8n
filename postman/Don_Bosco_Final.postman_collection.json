@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "Don Bosco — final RAG",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5678"
+    },
+    {
+      "key": "don_bosco_key",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Carga RAG — seleccionar solo esta carpeta para Performance",
+      "item": [
+        {
+          "name": "RAG produccion v3 — sin escritura",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Accion esperada\", function () { pm.expect(pm.response.json().accion).to.eql(\"responder_guia\"); });",
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Respuesta RAG válida\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.accion).to.eql(\"responder_guia\");",
+                  "    pm.expect(datos.requiere_revision).to.eql(false);",
+                  "    pm.expect(datos.mensaje).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-DonBosco-Key",
+                "value": "{{don_bosco_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatInput\": \"¿Una carga pendiente cuenta como ausencia?\",\n  \"autoriza_revision\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/don-bosco-final-consulta-v3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "don-bosco-final-consulta-v3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Casos funcionales — ejecución individual",
+      "item": [
+        {
+          "name": "Informacion ausente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Accion esperada\", function () { pm.expect(pm.response.json().accion).to.eql(\"informacion_ausente\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-DonBosco-Key",
+                "value": "{{don_bosco_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatInput\": \"¿Cuál es el teléfono de la escuela?\",\n  \"autoriza_revision\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/don-bosco-final-consulta-v3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "don-bosco-final-consulta-v3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atencion humana sin autorizacion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Accion esperada\", function () { pm.expect(pm.response.json().accion).to.eql(\"pedir_aclaracion\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-DonBosco-Key",
+                "value": "{{don_bosco_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatInput\": \"Quiero hablar con una persona.\",\n  \"autoriza_revision\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/don-bosco-final-consulta-v3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "don-bosco-final-consulta-v3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Entrada vacia rechazada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Accion esperada\", function () { pm.expect(pm.response.json().accion).to.eql(\"rechazar_entrada\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-DonBosco-Key",
+                "value": "{{don_bosco_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatInput\": \"\",\n  \"autoriza_revision\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/don-bosco-final-consulta-v3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "don-bosco-final-consulta-v3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Revision autorizada — crea una fila",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Accion esperada\", function () { pm.expect(pm.response.json().accion).to.eql(\"registrar_revision\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-DonBosco-Key",
+                "value": "{{don_bosco_key}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatInput\": \"Quiero hablar con una persona.\",\n  \"autoriza_revision\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/don-bosco-final-consulta-v3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "don-bosco-final-consulta-v3"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

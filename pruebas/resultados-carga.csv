@@ -1,0 +1,3 @@
+﻿concurrencia_configurada,duracion_configurada_segundos,solicitudes_enviadas,promedio_ms,p90_ms,p95_ms,p99_ms,errores_reportados_pct,fallos_assertions_reportados_pct,cpu_pico_pct,memoria_pico_pct
+1,120,30,4011,5537,8628,13573,3.33,0,58.9,79.2
+2,120,40,5372,5454,5495,11747,0,0,56.1,80.2

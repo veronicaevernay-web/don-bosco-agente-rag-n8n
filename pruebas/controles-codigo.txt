@@ -1,0 +1,45 @@
+Fecha de verificación: 21/12/2026. Entorno: Node.js v24.24.0.
+Fuente: código sin modificar del workflow exportado. Red y servicios externos no utilizados.
+
+OK 01 Normaliza consulta y autorización ausente a false
+OK 02 Entrada inválida: consulta vacía
+OK 03 Entrada inválida: consulta no textual
+OK 04 Entrada inválida: más de 1000 caracteres
+OK 05 Entrada inválida: autorización string
+OK 06 Entrada inválida: autorización null
+OK 07 Entrada inválida: campo extra
+OK 08 Entrada inválida: carácter de control
+OK 09 Entrada inválida: body array
+OK 10 Entrada inválida: body ausente
+OK 11 Pedido explícito humano se reconoce
+OK 12 Negación no activa la ruta humana directa
+OK 13 Autorización true sola no activa la ruta humana directa
+OK 14 Texto adicional sigue al agente
+OK 15 Política humana con autorización false
+OK 16 Política humana con autorización true
+OK 17 Política rechaza un pedido no validado
+OK 18 Respuesta documental válida con observación anidada
+OK 19 JSON textual completo también se valida
+OK 20 Sin búsqueda no se emite una respuesta documental
+OK 21 Metadatos de otra versión no acreditan evidencia
+OK 22 Respuesta documental sin referencias se degrada
+OK 23 JSON incompleto se rechaza antes de escribir
+OK 24 Campo obligatorio faltante se rechaza
+OK 25 Acción no permitida se rechaza
+OK 26 Respuesta mayor de 500 caracteres se rechaza
+OK 27 Referencia inventada se rechaza
+OK 28 Más de dos búsquedas se rechazan
+OK 29 Error del agente devuelve 503
+OK 30 Error de herramienta impide una operación
+OK 31 Propuesta del agente sin autorización pide consentimiento
+OK 32 Información ausente reemplaza texto libre por el mensaje fijo
+OK 33 La fila preparada contiene solo metadatos previstos
+OK 34 No se prepara una fila con decisión no autorizada
+OK 35 Confirmación exige el mismo ID y estado devuelto por Sheets
+OK 36 Timeout de Sheets no se confirma ni reintenta
+OK 37 ID de otra fila no se confirma
+OK 38 Nueve secciones reproducen el documento completo
+OK 39 Sección duplicada impide reemplazar la base
+OK 40 Versión documental incorrecta impide reemplazar la base
+
+40/40 comprobaciones simuladas aprobadas. No son nuevas ejecuciones reales de n8n.
